@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="page-container">
+      <h1>Prediction Result</h1>
+
+      <div class="result-card">
+        <div class="result-item">
+          <strong>Prediction:</strong> <span>{{ result.label }}</span>
+        </div>
+        <div class="result-item">
+          <strong>Confidence:</strong> <span>{{ result.confidence }}</span>
+        </div>
+        <div class="result-item">
+          <strong>Denomination:</strong> <span>{{ result.denomination }}</span>
+        </div>
+        <div class="result-item">
+          <strong>Circulation status:</strong> <span>{{ result.circulation_status }}</span>
+        </div>
+        <div class="result-item">
+          <strong>Uploaded image:</strong>
+          <div style="margin-top:8px">
+            <img src="{{ result.image_url }}" alt="uploaded note" style="max-width:100%; border-radius:8px; border:1px solid #e5e7eb" />
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="button" href="/">Upload another image</a>
+      </div>
+    </div>
+  </body>
+</html>

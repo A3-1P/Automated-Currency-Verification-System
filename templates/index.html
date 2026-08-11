@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Counterfeit Currency Verification System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </head>
+  <body>
+    <div class="container">
+      <section class="hero reveal">
+        <div class="hero-copy">
+          <p class="eyebrow">Automated Currency Verification System.</p>
+          <h1>Detect Fake Currency Instantly.</h1>
+          <p class="hero-text">A dual-input convolutional neural network that fuses RGB and edge-detected images through an SE attention mechanism to authenticate banknotes with exceptional precision.</p>
+          <div class="hero-pill-row">
+            <span class="pill pill-primary">94% Accuracy</span>
+            <span class="pill">Dual-input CNN</span>
+            <span class="pill">Real-time &lt; 50ms</span>
+            <span class="pill">₹ INR Denominations</span>
+          </div>
+        </div>
+      </section>
+      <div class="section-divider"></div>
+
+      <section class="methodology reveal">
+        <div class="section-header methodology-header">
+          <h1 class="pipeline-heading">System Architecture Pipeline</h1>
+        </div>
+        <div class="method-cards">
+          <article class="method-card">
+            <div class="method-step">01</div>
+            <div class="method-icon">🖼️</div>
+            <h3>RGB Image Input</h3>
+            <p>A high-resolution colour photograph of the banknote feeds the first CNN branch, capturing intaglio texture, print quality, colour fidelity, and all surface-level security features.</p>
+          </article>
+          <article class="method-card">
+            <div class="method-step">02</div>
+            <div class="method-icon">✏️</div>
+            <h3>Edge Image + SE Attention</h3>
+            <p>A Sobel edge map of the same note feeds the second branch, isolating structural boundaries. A Squeeze-and-Excitation block then recalibrates channel-wise feature importance in both streams before fusion.</p>
+          </article>
+          <article class="method-card">
+            <div class="method-step">03</div>
+            <div class="method-icon">🧠</div>
+            <h3>Hybrid CNN Decision</h3>
+            <p>The Hybrid CNN Decision module combines features learned from both RGB banknote images and Sobel edge maps to make a final prediction. By analyzing visual appearance and structural details together, it improves the accuracy and reliability of currency verification.</p>
+          </article>
+        </div>
+      </section>
+      <div class="section-divider"></div>
+
+      <section class="authenticator-section reveal">
+        <div class="section-header">
+          <p class="section-label">CURRENCY AUTHENTICATOR</p>
+          <h2>Indian Currency Authenticator</h2>
+        </div>
+
+      <div class="controls">
+        <input type="file" id="fileInput" accept="image/*" hidden>
+        <button onclick="document.getElementById('fileInput').click()">Upload Image</button>
+        <button onclick="startCamera()">Use Camera</button>
+      </div>
+
+      <div id="cameraContainer" style="display:none; margin-top:16px;">
+        <video id="video" autoplay playsinline style="max-width:100%; border-radius:8px;"></video>
+        <div style="margin-top:8px;">
+          <button onclick="capturePhoto()">Capture Photo</button>
+          <button onclick="stopCamera()">Cancel</button>
+        </div>
+      </div>
+
+      <div id="preview" style="display:none; margin-top:16px;">
+        <h3>Preview</h3>
+        <img id="previewImage" alt="Preview image">
+      </div>
+
+      <div id="result" class="result-box" style="display:none;">
+        <h3>Result</h3>
+        <div id="resultContent"></div>
+      </div>
+      </section>
+      <div class="section-divider"></div>
+
+      <section id="historySection" class="reveal">
+        <div class="section-header">
+          <p class="section-label">PREDICTION HISTORY</p>
+          <h2>Prediction History</h2>
+        </div>
+        <div id="historyList" class="history-grid glass-card">
+          <!-- entries inserted by JS -->
+        </div>
+      </section>
+      <div class="section-divider"></div>
+
+      <section class="tips-section reveal">
+        <div class="section-header">
+          <p class="section-label">VERIFICATION INSIGHTS</p>
+          <h2>Verification Tips</h2>
+        </div>
+        <ul>
+          <li><strong>Image Quality:</strong> Ensure good lighting and clear image of the note</li>
+          <li><strong>Security Features:</strong> Real notes have watermarks, security threads, and microprinting</li>
+          <li><strong>Color:</strong> Each denomination has a specific color code</li>
+        </ul>
+      </section>
+      <div class="section-divider"></div>
+
+      <section class="research-section reveal">
+        <div class="research-inner">
+          <div class="research-head">
+            <p class="section-label">ABOUT THIS RESEARCH</p>
+            <h2>The Project</h2>
+            <p>This research presents an Automated Currency Verification System built around a dual-input Convolutional Neural Network architecture.</p>
+            <p>The core innovation is the simultaneous fusion of two imaging modalities, standard RGB color images and Sobel edge-detected images, processed through parallel CNN branches enhanced with a Squeeze-and-Excitation (SE) attention mechanism. The SE block recalibrates channel-wise feature importance, allowing the network to focus on the most discriminative regions.</p>
+            <p>The dual-input approach achieves 94% classification accuracy by capturing both textural and structural evidence that no single input stream can provide alone.</p>
+            <p>The system is evaluated across multiple Indian Rupee denominations and designed for embedded deployment, delivering inference in under 50 milliseconds, fast enough for real-time ATM, retail, and real world deployment.</p>
+            <div class="premium-quote">
+              <p>"True authentication demands seeing what the eye cannot — the hidden spectral signature beneath every genuine note."</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <section class="architecture-section reveal">
+        <div class="research-inner">
+          <div class="architecture-header">
+            <p class="section-label">MODEL ARCHITECTURE</p>
+            <h2>Dual CNN Layer Breakdown</h2>
+          </div>
+          <div class="architecture-grid">
+            <article class="arch-card">
+              <h3>RGB Image Branch</h3>
+              <p>The currency verification system uses a Dual-Input Convolutional Neural Network (CNN) architecture that analyzes both the original banknote image and its extracted edge features simultaneously.</p>
+              <p><strong>Processes the RGB banknote image to learn:</strong></p>
+              <ul>
+                <li>Color patterns</li>
+                <li>Security markings</li>
+                <li>Texture information</li>
+                <li>Printed symbols and numerals</li>
+              </ul>
+              <p><strong>Layers Used:</strong></p>
+              <ul>
+                <li>Input Layer (128×128×3)</li>
+                <li>Convolution Layer + ReLU</li>
+                <li>Max Pooling Layer</li>
+                <li>Convolution Layer + ReLU</li>
+                <li>Max Pooling Layer</li>
+                <li>Squeeze-and-Excitation (SE) Block</li>
+                <li>Flatten Layer</li>
+              </ul>
+            </article>
+            <article class="arch-card">
+              <h3>Edge Feature Branch</h3>
+              <p>Processes Sobel edge maps generated from the input image to capture:</p>
+              <ul>
+                <li>Note boundaries</li>
+                <li>Fine line structures</li>
+                <li>Watermark outlines</li>
+                <li>Security feature edges</li>
+              </ul>
+              <p><strong>Layers Used:</strong></p>
+              <ul>
+                <li>Input Layer (128×128×3)</li>
+                <li>Convolution Layer + ReLU</li>
+                <li>Max Pooling Layer</li>
+                <li>Convolution Layer + ReLU</li>
+                <li>Max Pooling Layer</li>
+                <li>Squeeze-and-Excitation (SE) Block</li>
+                <li>Flatten Layer</li>
+              </ul>
+            </article>
+            <article class="arch-card">
+              <h3>Feature Fusion</h3>
+              <p>The feature vectors from both CNN branches are combined using a Concatenate Layer.</p>
+              <p>This allows the model to learn from:</p>
+              <ul>
+                <li>Visual appearance information</li>
+                <li>Structural edge information simultaneously</li>
+              </ul>
+            </article>
+            <article class="arch-card">
+              <h3>Deployment & Performance</h3>
+              <p>The fused representation is passed through dense layers and a sigmoid classifier, enabling fast and reliable authentication.</p>
+              <p><strong>Key benefits:</strong></p>
+              <ul>
+                <li>Strong generalization across INR denominations</li>
+                <li>Robust counterfeit detection with texture and edge fusion</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <section class="tech-section reveal">
+        <div class="research-inner">
+          <div class="section-header">
+            <p class="section-label">KEY TECHNOLOGIES</p>
+          </div>
+          <div class="tech-badges">
+            <span>TensorFlow / Keras</span>
+            <span>Convolutional Neural Networks (CNN)</span>
+            <span>Sobel Edge Detection</span>
+            <span>Squeeze-and-Excitation (SE) Attention Block</span>
+            <span>Feature Fusion Network</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <div class="footer-inner">
+          <div class="footer-copy">
+            <span class="footer-title">CurrencyGuard</span>
+            <span>Dual-Input CNN Counterfeit Detection</span>
+            <span>Built with TensorFlow · Deep Learning · Dual-Modal Vision</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+  </html>
