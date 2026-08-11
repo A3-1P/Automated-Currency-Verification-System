@@ -1,61 +1,140 @@
-# Indian Currency Verification Website
+# 🏦 Indian Currency Authenticator
 
-This project is a Flask web application for predicting whether an uploaded Indian currency note image is real or fake. It also shows the model confidence, denomination (when available), and circulation status.
+A web-based application that uses computer vision and image analysis to verify if Indian currency notes are authentic or counterfeit, detect denomination, check circulation status, and provide confidence scores.
 
-## What is included
+## ✨ Features
 
-- `app.py` — Flask web application
-- `model_utils.py` — image preprocessing and helper functions
-- `templates/index.html` — upload page
-- `templates/result.html` — prediction result page
-- `static/style.css` — page styling
-- `requirements.txt` — Python dependencies
+### Core Functionality
+- **🔍 Authentication Detection**: Identifies authentic vs counterfeit Indian currency notes
+- **💰 Denomination Recognition**: Detects all Indian currency denominations (₹5 to ₹2000)
+- **📊 Confidence Scoring**: Provides confidence percentage for each prediction
+- **🔄 Circulation Status**: Shows if denomination is currently in active circulation
+- **📸 Multiple Input Methods**: Upload images or capture via camera
+- **📋 Detailed Analysis**: Comprehensive feature breakdown of detection factors
 
-## Setup steps
+## 📦 Tech Stack
 
-1. Install Python 3.10, 3.11 or 3.12 on your laptop.
-2. Open the project folder in VS Code: `c:\Users\APOORVA\Desktop\Currency`
-3. Create a virtual environment and activate it:
+- **Backend**: Flask (Python)
+- **Frontend**: HTML5, CSS3, JavaScript
+- **Computer Vision**: OpenCV, NumPy, scikit-image
+- **Image Processing**: Pillow
+- **Compatibility**: Windows, macOS, Linux
 
-   ```powershell
-   python -m venv venv
-   .\venv\Scripts\Activate.ps1
-   ```
+## 🎯 Supported Denominations
 
-4. Install dependencies:
+| Denomination | Color | Status |
+|---|---|---|
+| ₹10 | Brown & Red | ✅ Active |
+| ₹20 | Red & Purple | ✅ Active |
+| ₹50 | Blue & Green | ✅ Active |
+| ₹100 | Red & Purple | ✅ Active |
+| ₹200 | Yellow & Gold | ✅ Active |
+| ₹500 | Pink & Purple | ✅ Active |
+| ₹2000 | Magenta | ❌ Withdrawn |
 
-   ```powershell
-   pip install -r requirements.txt
-   ```
 
-5. Copy your trained Kaggle model into this folder with the filename:
 
-   The app will automatically look for a saved model in the project root. The preferred filenames are (in order):
+## 📁 Project Files
 
-   - `currency_dual_input_model.keras` (preferred)
-   - `best_model.keras` (accepted)
-   - any `*.keras` or `*.h5` file found in the project root
+```
+currency-detector/
+├── app.py                              # Main Flask backend
+├── requirements.txt                    # Python dependencies
+├── INSTALLATION_AND_SETUP_GUIDE.md    # Detailed setup guide
+├── README.md                           # This file
+├── run.bat                             # Windows startup script
+├── templates/
+│   └── index.html                     # Web interface
+└── static/
+    ├── style.css                       # Styling
+    └── script.js                       # JavaScript logic
+```
 
-   If you have a separate denomination model, name it `currency_denomination_model.keras`.
+## 🔧 System Requirements
 
-6. Run the app:
+- **OS**: Windows 10+, macOS, Linux
+- **Python**: 3.8+
+- **RAM**: 4GB minimum
+- **Browser**: Chrome, Firefox, Safari, Edge
+- **Storage**: 500MB
 
-   ```powershell
-   python app.py
-   ```
+## 🚀 Running the Application
 
-7. Open the browser at `http://127.0.0.1:5000`
-8. Upload a note image and view the prediction.
+1. **Start the Flask server**:
+```bash
+python app.py
+```
 
-## Notes
+2. **Open your browser** and navigate to:
+```
+http://localhost:5000
+```
 
-- The app predicts real/fake using your saved `currency_dual_input_model.keras`.
-- If `currency_denomination_model.keras` is present, the app will also try to predict the denomination automatically.
-- If denomination cannot be inferred from a second model, it will attempt to guess from the uploaded file name.
-- Circulation status is shown for Indian denominations: `2000` is shown as "Not In Circulation".
+3. **The application will be ready** with:
+   - Upload interface
+   - Camera capture option
+   - Real-time analysis display
 
-The detected model filename is displayed on the upload page so you can confirm which file the app loaded.
+## 📱 How to Use
 
-## If the model file is missing
+### Upload Image
+1. Click the **"📷 Upload Image"** button or drag and drop an image
+2. Wait for analysis (typically 2-3 seconds)
+3. View results including:
+   - Authenticity status (AUTHENTIC/COUNTERFEIT)
+   - Detected denomination
+   - Confidence percentage
+   - Circulation status
+   - Detected features
 
-The app will show a helpful error message if it cannot find `currency_dual_input_model.keras` in the project root. Please place the file in the same folder as `app.py`.
+## 🔬 Detection Algorithm
+
+The application uses advanced image processing techniques:
+
+1. **Contrast Analysis**: Checks if image contrast falls within normal ranges for real currency
+2. **Brightness Uniformity**: Analyzes brightness distribution across the image
+3. **Edge Detection**: Detects security patterns and embossing features
+4. **Color Analysis**: Examines color saturation levels typical of genuine notes
+5. **Texture Analysis**: Uses SIFT feature detection to identify intricate security details
+6. **Noise Detection**: Analyzes image noise levels to identify printing quality issues
+
+## 📊 Understanding Results
+
+### Status Badge
+- **AUTHENTIC** (Green): Note passes authenticity checks with high confidence
+- **COUNTERFEIT** (Red): Note shows signs of being fake or poor quality
+
+### Confidence Score
+- **90-100%**: Very high confidence in result
+- **80-90%**: High confidence
+- **70-80%**: Moderate confidence
+- **Below 70%**: Low confidence (may need manual verification)
+
+### Detected Features
+Shows specific characteristics analyzed:
+- Image contrast levels
+- Brightness patterns
+- Security pattern complexity
+- Color saturation
+- Texture detail richness
+- Noise levels
+
+### Circulation Status
+- **✓ In Active Circulation**: The denomination is currently in use
+- **⚠️ Withdrawn**: The denomination is no longer in circulation (like ₹2000)
+
+## 📁 Project Structure
+
+```
+currency-detector/
+├── app.py                  # Flask application & detection logic
+├── requirements.txt        # Python dependencies
+├── templates/
+│   └── index.html         # Main HTML interface
+└── static/
+    ├── style.css          # Styling and animations
+    └── script.js          # Frontend functionality
+```
+
+
+**Note**: This application requires an active internet connection initially for downloading models. After setup, it can work offline for local currency analysis.
